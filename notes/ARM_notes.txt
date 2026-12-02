@@ -2,7 +2,7 @@
 Structring : 
 	This is how the .txt file will be structured. Such as headers being between two 114char seperators
 	Aside notes being within ```...``` with the denotation [ASIDE:TOPIC]
-	Similarly, headers of sources will be denoted [HEADER]
+	Similarly, headers of sources will be denoted [===== HEADER =====]
 
 Sources : 
 	University of Nottingham : COMP1054 ARM Instruction Set Summary
@@ -12,12 +12,18 @@ ________________________________________________________________________________
 
 
 
-==================================================================================================================
-|        SOURCE : University of Nottingham : COMP1054 ARM Instruction Set Summary                                |
-==================================================================================================================
 
 
-[DATA PROCESSING]
+
+
+=================================================================================================================
+|                                                                                                               |
+|       SOURCE : University of Nottingham : COMP1054 ARM Instruction Set Summary                                |
+|                                                                                                               |
+=================================================================================================================
+
+
+[========== DATA PROCESSING ==========]
 
 -----------------------------------------------------------------
 | ADD	Rd, Rn, Op	| Rd = Rn + Op				|
@@ -58,7 +64,7 @@ If a shift (by a literal Eg. #3 or a register Eg. R6) is required it is specifie
 -------------------------------------------------------------------------------------------------------------------------
 
 
-[LOAD AND STORES]
+[========== LOAD AND STORES ==========]
 
 -------------------------------------------------------------------------------------------------
 | LDR	Rd, Address		| Loads a 32-bit word into Rd from memory location		|
@@ -89,12 +95,12 @@ An "Address" in the table above can be a numerical address (Eg. 100) or a named 
 ---------------------------------------------------------
 
 In the example above the value copied from R1 can be modified by a shift (but R1 itself is unchanged) Eg.
-	LDR R2, [R0, R1, LSL #3]	: address = R0 + 8*R1
+LDR R2, [R0, R1, LSL #3]	: address = R0 + 8*R1
 The possible shifts are LSL, LSR, ASL and ROR as described within DATA PROCESSING
 
 
 
-[CONTROL TRANSFER]
+[========== CONTROL TRANSFER ==========]
 
 -----------------------------------------------------------------------------------------
 | B	Label		| Branch to label : R15 = label					|
@@ -104,7 +110,7 @@ The possible shifts are LSL, LSR, ASL and ROR as described within DATA PROCESSIN
 -----------------------------------------------------------------------------------------
 
 
-[CONDITION CODES]
+[========== CONDITION CODES ==========]
 
 -------------------------------------------------------------------------
 | Code	| Meaning				| Flag Condition	|
@@ -134,7 +140,7 @@ Also, any Data Processing instruction ca be followed by an "S" Eg. ADD can becom
 
 
 
-[ASSEMBLER SUPPLIED 'PSEUDO OPERATIONS']
+[========== ASSEMBLER SUPPLIED 'PSEUDO OPERATIONS' ==========]
 
 -----------------------------------------------------------------------------------------
 | NOP			| No operation							|
@@ -147,7 +153,7 @@ Also, any Data Processing instruction ca be followed by an "S" Eg. ADD can becom
 -----------------------------------------------------------------------------------------
 
 
-[ASSEMBLER DIRECTIVES]
+[========== ASSEMBLER DIRECTIVES ==========]
 
 ---------------------------------------------------------------------------------
 | ENTRY			| Mark the code entry point				|
@@ -163,7 +169,7 @@ Also, any Data Processing instruction ca be followed by an "S" Eg. ADD can becom
 DEFB, DEFW and DEFS allow data to be planted amongst the instructions in a program
 
 
-[SWI OPTIONS UNDER KOMODO]
+[========== SWI OPTIONS UNDER KOMODO ==========]
 
 The following SWI options are supported by KoMoDo in emulator mode
 
@@ -177,38 +183,251 @@ The following SWI options are supported by KoMoDo in emulator mode
 
 
 
-
-
-
-
-
 __________________________________________________________________________________________________________________
 
 
 
-==================================================================================================================
-|        SOURCE : ARM7TDMI Data Sheet                                                                            |
-==================================================================================================================
 
 
-[ABOUT SOURCE DOCUMENT]
+
+
+=================================================================================================================
+|                                                                                                               |
+|       SOURCE : ARM7TDMI Data Sheet                                                                            |
+|                                                                                                               |
+=================================================================================================================
+
+
+[========== ABOUT SOURCE DOCUMENT ==========]
 
 ~~CHAPTERS~~
+Chapter 1	: Introduction
+	1.1	: Introduction
+	1.2	: ARM7TDMI Architecture
+	1.3	: ARM7TDMI Block Diagram
+	1.4	: ARM7TDMI Core Diagram
+	1.5	: ARM7TDMI Functional Diagram
+
+Chapter 2	: Signal Description
+	2.1	: Signal Description
+
+Chpater 3	: Programmer's Model
+	3.1	: Processor Operating States
+	3.2	: Switching State
+	3.3	: Memory Formats
+	3.4	: Instruction Length
+	3.5	: Data Types
+	3.6	: Operating Modes
+	3.7	: Registers
+	3.8	: The Program Status Registers
+	3.9	: Exceptions
+	3.10	: Interrupt Latencies
+	3.11	: Reset
+
+Chapter 4	: ARM Instruction Set
+	4.1	: Instruction Set Summary
+	4.2	: The Condition Field
+	4.3	: Branch and Exchange (BX)
+	4.4	: Branch and Branch with Link (B, BL)
+	4.5	: Data Processing
+	4.6	: PSR Transfer (MRS, MSR)
+	4.7	: Multiply and Multiply-Accumulate (MUL, MLA)
+	4.8	: Multiply Long and Multiply-Accumulate Long (MULL, MLAL)
+	4.9	: Single Data Transfer (LDR, STR)
+	4.10	: Halfword and Signed Data Transfer
+	4.11	: Block Data Transfer (LDM, STM)
+	4.12	: Single Data Swap (SWP)
+	4.13	: Software Interrupt (SWI)
+	4.14	: Coprocessor Data Operations (CDP)
+	4.15	: Coprocessor Data Transfers (LDC)
+	4.16	: Coprocessor Register Transfers (MRC, MCR)
+	4.17	: Undefined Instruction
+	4.18	: Instruction Set Examples
+
+Chapter 5	: THUMB Instruction Set
+	5.1	: Format 1  - move shifted register
+	5.2	: Format 2  - add/subtract
+	5.3	: Format 3  - move/compare/add/subtract immediate
+	5.4	: Format 4  - ALU operations
+	5.5	: Format 5  - HI register operations/branch exchange
+	5.6	: Format 6  - PC-relative load
+	5.7	: Format 7  - load/store with register offset
+	5.8	: Format 8  - load/store sign-extended byte/halfword
+	5.9	: Format 9  - load/store with immediate offset
+	5.10	: Format 10 - load/store halfword
+	5.11	: Format 11 - SP-relative load/store
+	5.12	: Format 12 - load address
+	5.13	: Format 13 - add offset to Stack Pointer
+	5.14	: Format 14 - push/pop registers
+	5.15	: Format 15 - multiple load/store
+	5.16	: Format 16 - conditional branch
+	5.17	: Format 17 - software interrupt
+	5.18	: Format 18 - unconditional branch
+	5.19	: Format 19 - long branch with link
+	5.20	: Format 20 - Instruction Set Examples
+
+Chapter 6	: Memory Interface
+	6.1	: Overview
+	6.2	: Cycle Types
+	6.3	: Address Timing
+	6.4	: Data Transfer Size
+	6.5	: Instruction Fetch
+	6.6	: Memory Management
+	6.7	: Locked Operations
+	6.8	: Stretching Acess Times
+	6.9	: The ARM Data Bus
+	6.10	: The External Data Bus
+
+Chapter 7	: Coprocessor Interface
+	7.1	: Overview
+	7.2	: Interface Signals
+	7.3	: Register Transfer Cycle
+	7.4	: Privileged Instructions
+	7.5	: Idempotency
+	7.6	: Undefined Instructions
+
+Chapter 8	: Debug Interface
+	8.1	: Overview
+	8.2	: Debug Systems
+	8.3	: Debug Interface Signals
+	8.4	: Scan Chains and JTAG Interface
+	8.5	: Reset
+	8.6	: Pullup Resistors
+	8.7	: Instruction Register
+	8.8	: Public Instructions
+	8.9	: Test Data Registers
+	8.10	: ARM7TDMI Core Clocks
+	8.11	: Determining the Core and System State
+	8.12	: The PC's Behaviour During Debug
+	8.13	: Priorities / Exceptions
+	8.14	: Scan Interface Timing
+	8.15	: Debug Timing
+
+Chapter 9	: ICEBreaker Module
+	9.1	: Overview
+	9.2	: The Watchpoint Registers
+	9.3	: Programming Breakpoints
+	9.4	: Programming Watchpoints
+	9.5	: The Debug Control Register
+	9.6	: The Debug Status Register
+	9.7	: Coupling Breakpoints and Watchpoints
+	9.8	: Disabling ICEBreaker
+	9.9	: ICEBreaker Timing
+	9.10	: Programming Restriction
+	9.11	: Debug Communications Channel
+
+Chapter 10	: Instruction Cycle Operations
+	10.1	: Introduction
+	10.2	: Branch and Branch with Link
+	10.3	: THUMB Branch with Link
+	10.4	: Branch an Exchange (BX)
+	10.5	: Data Operations
+	10.6	: Multiply and Multiply Accumulate
+	10.7	: Load Register
+	10.8	: Store Register
+	10.9	: Load Mutiple Registers
+	10.10	: Store Multiple Registers
+	10.11	: Data Swap
+	10.12	: Software Interrupt and Exception Entry
+	10.13	: Coprocessor Data Operation
+	10.14	: Coprocessor Data Transfer (from memory to coprocessor)
+	10.15	: Coprocessor Data Transfer (from coprocessor to memory)
+	10.16	: Coprocessor Register Transfer (Load from coprocessor)
+	10.17	: Coprocessor Register Transfer (Store to coprocessor)
+	10.18	: Undefined Instructions and Coprocessor Absent
+	10.19	: Unexecuted Instructions
+	10.20	: Instruction Speed Summary
+
+Chapter 11	: DC Parameters
+	11.1	: Absolute Maximum Ratings
+	11.2	: DC Operating COnditions
+
+Chapter 12	: AC Parameters
+	12.1	: Introduction
+	12.2	: Notes on AC Parameters 
 
 
+[========== CHAPTER 1 : INTRODUCTION ==========]
+
+[1.1 : Introduction]
+	The ARM7TMI is a member of the Advanced RISC Machines (ARM) family of general purpose 32-bit microprocessors.
+	The ARM architecture is based on Reduced Instruction Set Computer (RISC) principles.
+
+	Pipelining is employed so that all parts of the processing and memory systems can operate continuously. Typically, while one instruction is being decoded, and a third instruction is being fetched from memory. Operates on a pipe-lined FDE cycle.
 
 
+[========== CHAPTER 3 : Programmer's Model ==========]
 
+[3.1 : Processor Operating States]
+	From the programmer's point of view, the ARM7TDMI can be in one of two states : 
+	- ARM state	: which executes 32-bit, word-aligned ARM instructions
+	- THUMB state	: which operates with 16-bit, halfword-laigned THUMB instructions. In this state PC uses bit 1 to select between alternate halfwords.
 
+	NOTE : Transition between these two states does no taffect the processor mode or the contents of the registers
+
+[3.2 : Switching State]
+	Enterring THUMB state
+	- Entry into THUMB state can be achieved by executing a BX instruction with the state bit (bit 0) set in the operand register
+	- Transition to THUMB state will also occur automatically on return from an exception (IRQ, FIQ, UNDEF, ABORT, SWI etc.), if the exception was entered with the processor in the THUMB state.
+
+	Enterring ARM state
+	- Entry into ARM state happens : 
+		1. On execution of the BX instruction with the state bit clear in the operand register
+		2. On the processor taking an excpetion (IRQ, FIQ, RESET, UNDEF, ABORT, SWI etc.)
+		   In this case, the PC is placed in the exception mode's link register, and execution commences at the exception's vector address
+
+[3.3 : Memory Formats]
+	ARM7TDMI views memory as a linear collection of bytes numbered upwards from zero. Bytes 0 to 3 store the first stored word, bytes 4 to 7 the second and so on.
+	ARM7TDMI can traet words in memory as being stored either in Big Endian or Little Endian format.
+
+	BIG ENDIAN format
+	- In Big Endian format, the most significant byte of a word is stored at the lowest numbered byte and the least significant byte at the highest numbered byte. Byte 0 of the memory system is therefore connected to data lines 31 through 24
+
+	LITTLE ENDIAN format
+	- In Little Endian format, the lowest numbered byte in a word is considered the word's least significant byte, and the highest numbered byte the most significant. Byte 0 of the memory system is therefore connected to data lines 7 through 0.
+
+[3.4 : Instruction Length]
+	Instructions are either :
+	- 32 bits long (4 bytes) : ARM state
+	- 16 bits long (2 bytes) : THUMB state
+
+[3.5 : Data Types]
+	ARM7TDMI supports byte (8-bit), halfowrd (16-bit) and word (32-bit) data types.
+	Words must be aligned to four-byte boundaries and half words to two-byte boundaries.
+
+[3.6 : Operating Modes]
+	ARM7TDMI supports several modes of operation
+		User (usr)		: The normal ARM program execution state
+		FIQ (fiq)		: Dsigned to support a data transfer or channel process
+		ORQ (irq)		: Used for general purpose interrupt handling
+		Supervisor (svc)	: Protected mode for the operating system
+		Abort mode (abt)	: Entered after a data or instruction prefetch abort
+		System (sys)		: A privileged user mode for the operating system
+		Undefined (und)		: Entered when an undefined instruction is executed
+	Mode changes may be made under software control, or may be brought about by external interrupts or exception processing.
+	Most application programs will execute in User mode.
+	The non-user modes - known as privileged modes - are entered in order to service interrupts or exceptions, or to access protected resources.
+
+[3.7 : Registers]
+	ARM7TDMI has a total of 37 registers - 31 general purpose 32-bit registers and six status registers - but these cannot all be seen at once. The processor state and operating mode dictate which registers are available to the programmer
+
+	The ARM state register set
+		
 
 
 __________________________________________________________________________________________________________________
 
 
 
-==================================================================================================================
-|        SOURCE : ARM7TDMI Technical Reference Manual                                                            |
-==================================================================================================================
+
+
+
+
+=================================================================================================================
+|                                                                                                               |
+|       SOURCE : ARM7TDMI Technical Reference Manual                                                            |
+|                                                                                                               |
+=================================================================================================================
 
 
 [ABOUT SOURCE DOCUMENT]
